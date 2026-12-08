@@ -1,0 +1,211 @@
+[
+  {
+    "id": 1,
+    "category": "Step 1: 標準入力（input）の基本",
+    "title": "第1問：キーボードから文字を受け取る（input関数）",
+    "description": "<h4>【基本構文】</h4><p>ユーザーからの入力を受け取るには <code>input()</code> 関数を使います。<br><code>変数 = input()</code> と書くと、入力された1行分のデータが<strong>文字列（str型）</strong>として変数に代入されます。</p><h4>【使用例】</h4><pre><code>name = input()\nprint(f\"ようこそ、{name}さん！\")</code></pre><h4>【注意点】</h4><p>この学習サイトでは、上の「📥 テスト用入力データ」の内容が <code>input()</code> で1行ずつ読み込まれます。<code>input(\"名前は？\")</code> のようにカッコの中に案内文を入れると、その文字も出力に混ざってしまうため、課題ではカッコの中を空にして <code>input()</code> と書いてください。</p>",
+    "task": "<p><code>input()</code> で名前を1行受け取り、<code>こんにちは、〇〇さん！</code> と出力してください。</p>",
+    "stdin": "さくら\n",
+    "initial_code": "# input()で名前を受け取り、挨拶を出力してください\n",
+    "expected_output": "こんにちは、さくらさん！",
+    "model_answer": "name = input()\nprint(f\"こんにちは、{name}さん！\")"
+  },
+  {
+    "id": 2,
+    "category": "Step 1: 標準入力（input）の基本",
+    "title": "第2問：入力された数字を計算する（intによる型変換）",
+    "description": "<h4>【重要：input() の結果は必ず文字列】</h4><p><code>input()</code> で受け取ったデータは、たとえ数字であっても<strong>文字列型（<code>\"150\"</code>）</strong>になっています。<br>そのまま足し算や掛け算をすると、計算ではなく文字の連結・繰り返しになってしまうため、整数として計算したいときは <code>int(input())</code> で整数型（<code>int</code>）に変換します。</p><h4>【使用例】</h4><pre><code># 文字列のまま掛け算すると文字が繰り返されてしまう\n# \"10\" * 3 -> \"101010\"\n\n# int() で整数に変換してから計算する\nnum = int(input())\nprint(num * 2)</code></pre>",
+    "task": "<p>商品の単価（整数）が1行入力されます。<br><code>int(input())</code> で整数として受け取り、<strong>3個買ったときの合計金額</strong>を出力してください。</p>",
+    "stdin": "150\n",
+    "initial_code": "# 単価を整数で受け取り、3倍した金額を出力してください\n",
+    "expected_output": "450",
+    "model_answer": "price = int(input())\nprint(price * 3)"
+  },
+  {
+    "id": 3,
+    "category": "Step 1: 標準入力（input）の基本",
+    "title": "第3問：複数行の入力を受け取る",
+    "description": "<h4>【複数行の読み込み】</h4><p>入力データが複数行ある場合は、<code>input()</code> を必要な回数だけ順番に呼び出します。<br>1回目の <code>input()</code> で1行目、2回目の <code>input()</code> で2行目が読み込まれます。</p><h4>【使用例】</h4><pre><code>a = int(input())  # 1行目を読み込む\nb = int(input())  # 2行目を読み込む\nprint(a + b)</code></pre>",
+    "task": "<p>1行目に長方形の「縦の長さ」、2行目に「横の長さ」が整数で入力されます。<br>それぞれの値を読み込み、長方形の面積（縦 × 横）を出力してください。</p>",
+    "stdin": "12\n8\n",
+    "initial_code": "# 2行の入力を受け取り、面積を出力してください\n",
+    "expected_output": "96",
+    "model_answer": "height = int(input())\nwidth = int(input())\nprint(height * width)"
+  },
+  {
+    "id": 4,
+    "category": "Step 1: 標準入力（input）の基本",
+    "title": "第4問：スペース区切りの入力を分割する（splitメソッド）",
+    "description": "<h4>【1行に並んだデータを分ける】</h4><p>1行にスペースで区切られた複数のデータが入力されたときは、文字列の <code>.split()</code> メソッドを使ってリストに分割します。</p><pre><code>line = input()          # 例: \"10 20 30\"\nparts = line.split()    # [\"10\", \"20\", \"30\"] （※中身はまだ文字列）\n\ntotal = 0\nfor p in parts:\n    total += int(p)     # 1つずつ整数に変換して足す</code></pre><h4>【発展：アンパックとmap（参考）】</h4><p>データの個数が決まっているときは <code>a, b, c = input().split()</code> や <code>a, b, c = map(int, input().split())</code> と書く方法もよく使われます。</p>",
+    "task": "<p>1行にスペース区切りで3教科の点数（整数）が入力されます。<br><code>split()</code> で分割してそれぞれ整数に変換し、3教科の<strong>合計点</strong>を出力してください。</p>",
+    "stdin": "70 85 95\n",
+    "initial_code": "# スペース区切りの点数を読み込み、合計点を出力してください\n",
+    "expected_output": "250",
+    "model_answer": "parts = input().split()\ntotal = 0\nfor p in parts:\n    total += int(p)\nprint(total)"
+  },
+  {
+    "id": 5,
+    "category": "Step 2: 文字列メソッドの活用",
+    "title": "第5問：前後の余分な空白を取り除く（strip）",
+    "description": "<h4>【文字列の掃除：strip()】</h4><p>ユーザーが入力したデータやファイルから読み込んだデータには、前後に余分なスペースや改行が混ざっていることがよくあります。<br><code>文字列.strip()</code> を使うと、先頭と末尾の空白・改行をきれいに取り除いた新しい文字列を返してくれます。</p><h4>【使用例】</h4><pre><code>raw = \"   hello   \"\nclean = raw.strip()\nprint(f\"[{clean}]\")  # 出力: [hello]</code></pre><p>※元の変数 <code>raw</code> 自体は書き換わらないため、結果を別の変数（または同じ変数）に代入して使います。</p>",
+    "task": "<p>変数 <code>text = \"   Python学習   \"</code> の前後にある余分な空白を <code>strip()</code> で取り除き、<code>[Python学習]</code> のように角かっこ <code>[...]</code> で囲んで出力してください。</p>",
+    "initial_code": "text = \"   Python学習   \"\n# 前後の空白を取り除き、[ ] で囲んで出力してください\n",
+    "expected_output": "[Python学習]",
+    "model_answer": "text = \"   Python学習   \"\nclean = text.strip()\nprint(f\"[{clean}]\")"
+  },
+  {
+    "id": 6,
+    "category": "Step 2: 文字列メソッドの活用",
+    "title": "第6問：大文字・小文字の変換（upper / lower）",
+    "description": "<h4>【アルファベットの大小変換】</h4><ul><li><code>文字列.upper()</code>：すべての英字を<strong>大文字</strong>に変換します。</li><li><code>文字列.lower()</code>：すべての英字を<strong>小文字</strong>に変換します。</li></ul><h4>【使用例】</h4><pre><code>word = \"Hello\"\nprint(word.upper())  # HELLO\nprint(word.lower())  # hello</code></pre><p>ユーザーの入力が <code>\"Yes\"</code> でも <code>\"YES\"</code> でも同じように判定したいとき、あらかじめ <code>.lower()</code> で小文字に揃えるテクニックが実務でもよく使われます。</p>",
+    "task": "<p><code>input()</code> で英単語を1つ受け取り、1行目に<strong>すべて大文字</strong>にした結果、2行目に<strong>すべて小文字</strong>にした結果を出力してください。</p>",
+    "stdin": "PyThOn\n",
+    "initial_code": "# 入力された英単語を大文字・小文字に変換して2行で出力してください\n",
+    "expected_output": "PYTHON\npython",
+    "model_answer": "word = input()\nprint(word.upper())\nprint(word.lower())"
+  },
+  {
+    "id": 7,
+    "category": "Step 2: 文字列メソッドの活用",
+    "title": "第7問：文字の置き換え（replace）",
+    "description": "<h4>【文字列の置換：replace()】</h4><p><code>文字列.replace(古い文字, 新しい文字)</code> を使うと、文字列の中に含まれる特定の部分を別の文字にすべて置き換えることができます。</p><h4>【使用例】</h4><pre><code>date = \"2026/12/07\"\nformatted = date.replace(\"/\", \"-\")\nprint(formatted)  # 出力: 2026-12-07</code></pre>",
+    "task": "<p>変数 <code>msg = \"I like cats. cats are cute.\"</code> の中にある <code>\"cats\"</code> をすべて <code>\"dogs\"</code> に置き換えて出力してください。</p>",
+    "initial_code": "msg = \"I like cats. cats are cute.\"\n# \"cats\" を \"dogs\" に置き換えて出力してください\n",
+    "expected_output": "I like dogs. dogs are cute.",
+    "model_answer": "msg = \"I like cats. cats are cute.\"\nnew_msg = msg.replace(\"cats\", \"dogs\")\nprint(new_msg)"
+  },
+  {
+    "id": 8,
+    "category": "Step 2: 文字列メソッドの活用",
+    "title": "第8問：区切り文字での分割と連結（split と join）",
+    "description": "<h4>【指定した文字で分割：split(区切り文字)】</h4><p><code>split(\",\")</code> のようにカッコ内に文字を指定すると、カンマなどの特定の文字で文字列をリストに分割できます。</p><h4>【リストを1つの文字列に連結：区切り文字.join(リスト)】</h4><p>逆に、文字列のリストを特定の区切り文字でつなぎ合わせたいときは <code>\"区切り文字\".join(リスト)</code> を使います。</p><h4>【使用例】</h4><pre><code>csv_line = \"A,B,C\"\nitems = csv_line.split(\",\")  # ['A', 'B', 'C']\nresult = \" / \".join(items)   # \"A / B / C\"\nprint(result)</code></pre>",
+    "task": "<p>カンマ区切りの文字列 <code>data = \"りんご,みかん,バナナ\"</code> を <code>split(\",\")</code> でリストに分割し、今度はハイフン <code>\"-\"</code> を使って <code>join()</code> でつなぎ直して出力してください。</p>",
+    "initial_code": "data = \"りんご,みかん,バナナ\"\n# カンマで分割してから、ハイフンで連結して出力してください\n",
+    "expected_output": "りんご-みかん-バナナ",
+    "model_answer": "data = \"りんご,みかん,バナナ\"\nitems = data.split(\",\")\nresult = \"-\".join(items)\nprint(result)"
+  },
+  {
+    "id": 9,
+    "category": "Step 3: エラーに強いプログラム（例外処理）",
+    "title": "第9問：ゼロ除算を防ぐ（try / except ZeroDivisionError）",
+    "description": "<h4>【例外処理（try / except）とは】</h4><p>プログラムの実行中にエラー（例外）が起きると、通常はその場で強制終了してしまいます。<br><code>try ... except</code> を使うと、エラーが起きたときにプログラムを止めず、代わりの安全な処理を実行できます。</p><h4>【基本構文】</h4><pre><code>try:\n    エラーが起きるかもしれない処理\nexcept エラーの種類:\n    そのエラーが起きたときの対処</code></pre><h4>【使用例：0での割り算対策】</h4><pre><code>try:\n    ans = 10 // 0\n    print(ans)\nexcept ZeroDivisionError:\n    print(\"0で割ることはできません\")</code></pre>",
+    "task": "<p>2つの整数 <code>a</code>, <code>b</code> が2行で入力されます。<br><code>try / except ZeroDivisionError:</code> を使い、<code>a // b</code> の計算結果を出力してください。<br>もし <code>b</code> が <code>0</code> でゼロ除算エラーが起きた場合は、<code>0では割れません</code> と出力してください。</p>",
+    "stdin": "100\n0\n",
+    "initial_code": "a = int(input())\nb = int(input())\n# try / except を使って安全に割り算をしてください\n",
+    "expected_output": "0では割れません",
+    "model_answer": "a = int(input())\nb = int(input())\ntry:\n    print(a // b)\nexcept ZeroDivisionError:\n    print(\"0では割れません\")"
+  },
+  {
+    "id": 10,
+    "category": "Step 3: エラーに強いプログラム（例外処理）",
+    "title": "第10問：数値変換エラーを防ぐ（ValueError）",
+    "description": "<h4>【ValueError の対処】</h4><p>ユーザーが数字を入力すべき場面で <code>\"abc\"</code> のような文字を入力してしまうと、<code>int()</code> で <code>ValueError</code> が発生します。<br><code>try / except ValueError:</code> で囲んでおくことで、入力ミスにも親切に対応できるプログラムになります。</p><h4>【使用例】</h4><pre><code>text = input()\ntry:\n    num = int(text)\n    print(num + 10)\nexcept ValueError:\n    print(\"数字を入力してください\")</code></pre>",
+    "task": "<p><code>input()</code> で1行読み込み、<code>int()</code> で整数に変換して<strong>2倍した値</strong>を出力してください。<br>もし整数に変換できず <code>ValueError</code> が起きた場合は、<code>数字を入力してください</code> と出力してください。</p>",
+    "stdin": "abc\n",
+    "initial_code": "text = input()\n# try / except ValueError を使って変換と出力を行ってください\n",
+    "expected_output": "数字を入力してください",
+    "model_answer": "text = input()\ntry:\n    num = int(text)\n    print(num * 2)\nexcept ValueError:\n    print(\"数字を入力してください\")"
+  },
+  {
+    "id": 11,
+    "category": "Step 3: エラーに強いプログラム（例外処理）",
+    "title": "第11問：複数のエラーを区別して処理する",
+    "description": "<h4>【複数の except を並べる】</h4><p>1つの <code>try</code> ブロックに対して、エラーの種類ごとに複数の <code>except</code> を書き分けることができます。</p><h4>【使用例】</h4><pre><code>try:\n    n = int(x)\n    print(100 // n)\nexcept ValueError:\n    print(\"数字ではありません\")\nexcept ZeroDivisionError:\n    print(\"0は使えません\")</code></pre>",
+    "task": "<p>リスト <code>items = [\"10\", \"abc\", \"0\", \"25\"]</code> の各要素 <code>x</code> について、ループで順番に <code>100 // int(x)</code> を計算して出力してください。<br>ただし、エラーが起きた場合は以下のメッセージを出力して次の要素へ進んでください。</p><ul><li><code>ValueError</code> のとき：<code>数値エラー</code></li><li><code>ZeroDivisionError</code> のとき：<code>ゼロ除算エラー</code></li></ul>",
+    "initial_code": "items = [\"10\", \"abc\", \"0\", \"25\"]\nfor x in items:\n    # ここに try / except を書いてください\n    pass",
+    "expected_output": "10\n数値エラー\nゼロ除算エラー\n4",
+    "model_answer": "items = [\"10\", \"abc\", \"0\", \"25\"]\nfor x in items:\n    try:\n        print(100 // int(x))\n    except ValueError:\n        print(\"数値エラー\")\n    except ZeroDivisionError:\n        print(\"ゼロ除算エラー\")"
+  },
+  {
+    "id": 12,
+    "category": "Step 3: エラーに強いプログラム（例外処理）",
+    "title": "第12問：成功時の処理と必ず実行する後処理（else と finally）",
+    "description": "<h4>【else と finally の役割】</h4><ul><li><code>else:</code>：<code>try</code> の中で<strong>エラーが一度も起きなかったときだけ</strong>実行されます。</li><li><code>finally:</code>：エラーが起きても起きなくても、<strong>最後に必ず</strong>実行されます（ファイルの後片付けや終了ログの出力などに使います）。</li></ul><h4>【使用例】</h4><pre><code>try:\n    n = int(\"10\")\nexcept ValueError:\n    print(\"失敗\")\nelse:\n    print(f\"成功: {n}\")\nfinally:\n    print(\"完了\")</code></pre>",
+    "task": "<p>変数 <code>text = \"50\"</code> を <code>try</code> ブロックの中で <code>num = int(text)</code> と変換してください。<br>・<code>ValueError</code> が起きたら <code>変換失敗</code> と出力<br>・エラーが起きなければ <code>else</code> で <code>変換成功: 50</code> と出力<br>・最後に必ず <code>finally</code> で <code>処理終了</code> と出力してください。</p>",
+    "initial_code": "text = \"50\"\n# try / except / else / finally を使って記述してください\n",
+    "expected_output": "変換成功: 50\n処理終了",
+    "model_answer": "text = \"50\"\ntry:\n    num = int(text)\nexcept ValueError:\n    print(\"変換失敗\")\nelse:\n    print(f\"変換成功: {num}\")\nfinally:\n    print(\"処理終了\")"
+  },
+  {
+    "id": 13,
+    "category": "Step 4: 関数のステップアップ",
+    "title": "第13問：省略できる引数（デフォルト引数）",
+    "description": "<h4>【デフォルト引数とは】</h4><p>関数を定義するときに <code>def 関数名(引数=初期値):</code> と書いておくと、呼び出し側でその引数を省略したときに自動的に初期値が使われます。</p><h4>【使用例】</h4><pre><code>def power(x, n=2):\n    return x ** n\n\nprint(power(5))     # nを省略すると2が使われる -> 25\nprint(power(5, 3))  # nに3を指定すると3が使われる -> 125</code></pre><p>※デフォルト値を持つ引数は、通常の引数よりも<strong>後ろ側</strong>に書くルールがあります。</p>",
+    "task": "<p>引数 <code>name</code> と、デフォルト値 <code>\"こんにちは\"</code> を持つ引数 <code>greeting</code> を受け取り、<code>{greeting}、{name}さん！</code> と出力する関数 <code>greet(name, greeting=\"こんにちは\")</code> を作成してください。<br>その後、<code>greet(\"太郎\")</code> と <code>greet(\"花子\", \"おはよう\")</code> の2回を呼び出してください。</p>",
+    "initial_code": "# 関数 greet を定義して2回呼び出してください\n",
+    "expected_output": "こんにちは、太郎さん！\nおはよう、花子さん！",
+    "model_answer": "def greet(name, greeting=\"こんにちは\"):\n    print(f\"{greeting}、{name}さん！\")\n\ngreet(\"太郎\")\ngreet(\"花子\", \"おはよう\")"
+  },
+  {
+    "id": 14,
+    "category": "Step 4: 関数のステップアップ",
+    "title": "第14問：引数名を指定して渡す（キーワード引数）",
+    "description": "<h4>【キーワード引数とは】</h4><p>関数を呼び出すときに <code>引数名=値</code> の形で指定する方法を<strong>キーワード引数</strong>と呼びます。<br>引数の順番を気にせずに渡せるほか、「途中のデフォルト引数はそのままにして、後ろの引数だけ変更したい」ときにとても便利です。</p><h4>【使用例】</h4><pre><code>def intro(name, grade=1, club=\"帰宅部\"):\n    print(f\"{name} ({grade}年・{club})\")\n\n# gradeはデフォルト(1)のまま、clubだけ指定する\nintro(\"ユウキ\", club=\"サッカー部\")</code></pre>",
+    "task": "<p>割引後の税込価格を計算して返す関数 <code>calc_price(price, tax_rate=0.1, discount=0)</code> が用意されています。<br>キーワード引数を使い、<code>price=1000</code>、<code>discount=200</code> を指定して呼び出し（<code>tax_rate</code> はデフォルトの <code>0.1</code> のまま）、戻り値を出力してください。</p>",
+    "initial_code": "def calc_price(price, tax_rate=0.1, discount=0):\n    return int((price - discount) * (1 + tax_rate))\n\n# キーワード引数を使って呼び出し、結果を出力してください\n",
+    "expected_output": "880",
+    "model_answer": "def calc_price(price, tax_rate=0.1, discount=0):\n    return int((price - discount) * (1 + tax_rate))\n\nprint(calc_price(price=1000, discount=200))"
+  },
+  {
+    "id": 15,
+    "category": "Step 4: 関数のステップアップ",
+    "title": "第15問：いくつでも引数を受け取る（*args）",
+    "description": "<h4>【可変長位置引数：*args】</h4><p>関数の引数にアスタリスクを1つ付けて <code>*args</code> と書くと、呼び出し側から渡された<strong>いくつもの引数をまとめて1つのタプル</strong>として受け取ることができます。<br>（<code>args</code> は慣例的な名前で、<code>*numbers</code> のように好きな名前でも動きます）</p><h4>【使用例】</h4><pre><code>def show_all(*args):\n    for item in args:\n        print(item)\n\nshow_all(\"りんご\", \"バナナ\")\nshow_all(\"A\", \"B\", \"C\", \"D\")</code></pre>",
+    "task": "<p>いくつでも数値を受け取り、それらの<strong>合計値</strong>を返す関数 <code>sum_all(*args)</code> を作成してください。<br>その後、<code>sum_all(10, 20, 30)</code> と <code>sum_all(1, 2, 3, 4, 5)</code> の結果を2行で出力してください。</p>",
+    "initial_code": "def sum_all(*args):\n    # 受け取ったすべての数値を合計して返してください\n    pass\n\nprint(sum_all(10, 20, 30))\nprint(sum_all(1, 2, 3, 4, 5))",
+    "expected_output": "60\n15",
+    "model_answer": "def sum_all(*args):\n    total = 0\n    for n in args:\n        total += n\n    return total\n\nprint(sum_all(10, 20, 30))\nprint(sum_all(1, 2, 3, 4, 5))"
+  },
+  {
+    "id": 16,
+    "category": "Step 4: 関数のステップアップ",
+    "title": "第16問：名前付き引数をまとめて受け取る（**kwargs）",
+    "description": "<h4>【可変長キーワード引数：**kwargs】</h4><p>関数の引数にアスタリスクを2つ付けて <code>**kwargs</code> と書くと、<code>キー=値</code> の形で渡された<strong>複数のキーワード引数をまとめて1つの辞書（dict）</strong>として受け取れます。</p><h4>【使用例】</h4><pre><code>def show_settings(**kwargs):\n    for key, val in kwargs.items():\n        print(f\"{key} = {val}\")\n\nshow_settings(volume=80, dark_mode=True)\n# 出力:\n# volume = 80\n# dark_mode = True</code></pre>",
+    "task": "<p>キーワード引数を辞書として受け取り、<code>キー: 値</code> の形式で1行ずつ出力する関数 <code>show_profile(**kwargs)</code> を作成してください。<br>その後、用意された呼び出しコードを実行して出力を確認してください。</p>",
+    "initial_code": "def show_profile(**kwargs):\n    # kwargs.items() を使って「キー: 値」の形式で出力してください\n    pass\n\nshow_profile(name=\"ケンタ\", age=14, club=\"ICT\")",
+    "expected_output": "name: ケンタ\nage: 14\nclub: ICT",
+    "model_answer": "def show_profile(**kwargs):\n    for key, val in kwargs.items():\n        print(f\"{key}: {val}\")\n\nshow_profile(name=\"ケンタ\", age=14, club=\"ICT\")"
+  },
+  {
+    "id": 17,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第17問：【復習】カンマ区切りの入力データから平均点を求める",
+    "description": "",
+    "task": "<p>1行にカンマ区切り（前後に空白が混ざっている）で4つのテスト点数が入力されます。<br>カンマで分割し、各要素の余分な空白を取り除いて整数に変換したうえで、<strong>平均点（整数の商 <code>//</code>）</strong>を出力してください。</p>",
+    "stdin": " 80 , 90 , 70 , 100 \n",
+    "initial_code": "# 入力を分割・整形して平均点（整数）を出力してください\n",
+    "expected_output": "85",
+    "model_answer": "parts = input().split(\",\")\ntotal = 0\nfor p in parts:\n    total += int(p.strip())\nprint(total // len(parts))"
+  },
+  {
+    "id": 18,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第18問：【復習】安全な割り算関数（例外処理＋デフォルト引数）",
+    "description": "",
+    "task": "<p>3つの引数 <code>a</code>, <code>b</code>, <code>default=0</code> を受け取り、<code>a / b</code> の結果を返す関数 <code>safe_divide(a, b, default=0)</code> を作成してください。<br>ただし <code>b</code> が <code>0</code> で <code>ZeroDivisionError</code> が発生した場合は、<code>default</code> の値を返すようにしてください。</p>",
+    "initial_code": "def safe_divide(a, b, default=0):\n    # try / except を使って安全な割り算を実装してください\n    pass\n\nprint(safe_divide(10, 2))\nprint(safe_divide(10, 0))\nprint(safe_divide(10, 0, -1))",
+    "expected_output": "5.0\n0\n-1",
+    "model_answer": "def safe_divide(a, b, default=0):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return default\n\nprint(safe_divide(10, 2))\nprint(safe_divide(10, 0))\nprint(safe_divide(10, 0, -1))"
+  },
+  {
+    "id": 19,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第19問：【復習】ユーザー名の整形と先頭判定",
+    "description": "",
+    "task": "<p><code>input()</code> でユーザー名を1行受け取ります。<br>1. 前後の空白を取り除き、すべて小文字に変換してください。<br>2. 整形後の文字列が <code>\"admin_\"</code> で始まっていれば（<code>.startswith(\"admin_\")</code>）<code>管理者: 整形後の名前</code>、そうでなければ <code>一般: 整形後の名前</code> と出力してください。</p>",
+    "stdin": "  ADMIN_Taro  \n",
+    "initial_code": "# 入力を整形し、\"admin_\" で始まるか判定して出力してください\n",
+    "expected_output": "管理者: admin_taro",
+    "model_answer": "raw_name = input()\nname = raw_name.strip().lower()\nif name.startswith(\"admin_\"):\n    print(f\"管理者: {name}\")\nelse:\n    print(f\"一般: {name}\")"
+  },
+  {
+    "id": 20,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第20問：【復習】可変長引数と例外処理の組み合わせ",
+    "description": "",
+    "task": "<p>任意の個数の文字列を受け取る関数 <code>sum_valid_numbers(*args)</code> を作成してください。<br>各要素を <code>int()</code> で整数に変換できるものだけを合計して返し、変換できない文字列（<code>ValueError</code>）は無視してください。</p>",
+    "initial_code": "def sum_valid_numbers(*args):\n    # 整数に変換できるものだけを合計して返してください\n    pass\n\nprint(sum_valid_numbers(\"10\", \"abc\", \"25\", \"??\", \"5\"))",
+    "expected_output": "40",
+    "model_answer": "def sum_valid_numbers(*args):\n    total = 0\n    for item in args:\n        try:\n            total += int(item)\n        except ValueError:\n            pass\n    return total\n\nprint(sum_valid_numbers(\"10\", \"abc\", \"25\", \"??\", \"5\"))"
+  }
+]

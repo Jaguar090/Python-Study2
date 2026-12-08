@@ -1,0 +1,226 @@
+[
+  {
+    "id": 1,
+    "category": "Step 1: 標準モジュールの基本",
+    "title": "第1問：モジュールを読み込む（import math）",
+    "description": "<h4>【モジュールとは】</h4><p>Pythonには便利な機能をまとめた部品集（<strong>標準ライブラリ／モジュール</strong>）があらかじめ用意されています。<br><code>import モジュール名</code> と書くことで、その中の関数や定数を使えるようになります。</p><h4>【math モジュールの使用例】</h4><pre><code>import math\nprint(math.sqrt(16))   # 平方根: 4.0\nprint(math.ceil(3.2))  # 切り上げ: 4\nprint(math.floor(3.8)) # 切り捨て: 3</code></pre>",
+    "task": "<p><code>math</code> モジュールをインポートし、<code>64</code> の平方根（<code>math.sqrt(64)</code>）と、<code>4.1</code> の切り上げ（<code>math.ceil(4.1)</code>）をそれぞれ改行して出力してください。</p>",
+    "initial_code": "# math モジュールを使って平方根と切り上げを出力してください\n",
+    "expected_output": "8.0\n5",
+    "model_answer": "import math\nprint(math.sqrt(64))\nprint(math.ceil(4.1))"
+  },
+  {
+    "id": 2,
+    "category": "Step 1: 標準モジュールの基本",
+    "title": "第2問：必要な機能だけ読み込む（from ... import / as）",
+    "description": "<h4>【読み込み方のバリエーション】</h4><ul><li><code>from モジュール名 import 機能名</code>：モジュール名を毎回書かずに直接呼び出せます。</li><li><code>import モジュール名 as 別名</code>：長いモジュール名に短いあだ名（エイリアス）を付けられます。</li></ul><h4>【使用例】</h4><pre><code>from math import pi\nprint(round(pi, 2))  # 3.14\n\nimport math as m\nprint(m.factorial(5))  # 120</code></pre>",
+    "task": "<p><code>from math import gcd</code> で最大公約数を求める関数 <code>gcd</code> を読み込み、<code>48</code> と <code>18</code> の最大公約数（<code>gcd(48, 18)</code>）を出力してください。</p>",
+    "initial_code": "# from math import gcd を使って最大公約数を出力してください\n",
+    "expected_output": "6",
+    "model_answer": "from math import gcd\nprint(gcd(48, 18))"
+  },
+  {
+    "id": 3,
+    "category": "Step 1: 標準モジュールの基本",
+    "title": "第3問：乱数を使う（random モジュール）",
+    "description": "<h4>【random モジュール】</h4><p>ゲームやシミュレーションで「ランダムな値」を作るときに使います。</p><ul><li><code>random.randint(a, b)</code>：<code>a</code> 以上 <code>b</code> 以下のランダムな整数を返す</li><li><code>random.choice(リスト)</code>：リストからランダムに1つ選ぶ</li></ul><h4>【テスト用のシード固定（random.seed）】</h4><p><code>random.seed(番号)</code> を最初に実行しておくと、毎回同じ順番で乱数が出るため、テストやデバッグができます。</p>",
+    "task": "<p><code>random.seed(42)</code> が設定されています。<br>リスト <code>omikuji = [\"大吉\", \"中吉\", \"小吉\", \"末吉\"]</code> から <code>random.choice()</code> で1つ選んで出力してください。</p>",
+    "initial_code": "import random\nrandom.seed(42)\nomikuji = [\"大吉\", \"中吉\", \"小吉\", \"末吉\"]\n# random.choice() で1つ選んで出力してください\n",
+    "expected_output": "大吉",
+    "model_answer": "import random\nrandom.seed(42)\nomikuji = [\"大吉\", \"中吉\", \"小吉\", \"末吉\"]\nprint(random.choice(omikuji))"
+  },
+  {
+    "id": 4,
+    "category": "Step 1: 標準モジュールの基本",
+    "title": "第4問：日付を計算する（datetime モジュール）",
+    "description": "<h4>【datetime モジュール】</h4><p>日付や時刻の計算を行う標準モジュールです。<code>date(年, 月, 日)</code> で日付データを作り、引き算すると2つの日付の差（<code>timedelta</code>）を求められます。</p><h4>【使用例】</h4><pre><code>from datetime import date\nd1 = date(2026, 4, 1)\nd2 = date(2026, 4, 10)\ndiff = d2 - d1\nprint(diff.days)  # 9（日数の差）</code></pre>",
+    "task": "<p><code>from datetime import date</code> を使い、<code>2026年12月7日</code> から <code>2026年12月25日</code> までの日数差（<code>.days</code>）を計算して出力してください。</p>",
+    "initial_code": "from datetime import date\n# 2026年12月7日と2026年12月25日の日数差を出力してください\n",
+    "expected_output": "18",
+    "model_answer": "from datetime import date\ntoday = date(2026, 12, 7)\nxmas = date(2026, 12, 25)\nprint((xmas - today).days)"
+  },
+  {
+    "id": 5,
+    "category": "Step 2: 正規表現入門（reモジュール）",
+    "title": "第5問：パターンが含まれるか調べる（re.search）",
+    "description": "<h4>【正規表現（せいきひょうげん）とは】</h4><p>「数字が3桁並んだ場所」「メールアドレスっぽい文字」など、<strong>文字列のパターン（ルール）</strong>で検索・抽出・置換を行うための強力な仕組みです。Pythonでは <code>re</code> モジュールを使います。</p><h4>【re.search の基本】</h4><p><code>re.search(パターン, 対象文字列)</code> は、文字列の中にパターンに一致する箇所があれば「マッチオブジェクト」を、なければ <code>None</code> を返します。<br>一致した文字そのものは <code>.group()</code> で取り出せます。パターンの前にはバックスラッシュをそのまま扱える <strong>raw文字列（<code>r\"...\"</code>）</strong> を付けるのが定番です。</p><h4>【使用例】</h4><pre><code>import re\nm = re.search(r\"\\d\\d\\d\", \"IDは123です\")  # \\d は半角数字1文字\nif m:\n    print(m.group())  # 123</code></pre>",
+    "task": "<p>文字列 <code>text = \"注文番号: A-4829 を確認してください\"</code> の中から、<code>re.search()</code> とパターン <code>r\"A-\\d\\d\\d\\d\"</code> を使って注文番号を取り出し、<code>.group()</code> で出力してください。</p>",
+    "initial_code": "import re\ntext = \"注文番号: A-4829 を確認してください\"\n# re.search() で注文番号を見つけて出力してください\n",
+    "expected_output": "A-4829",
+    "model_answer": "import re\ntext = \"注文番号: A-4829 を確認してください\"\nm = re.search(r\"A-\\d\\d\\d\\d\", text)\nif m:\n    print(m.group())"
+  },
+  {
+    "id": 6,
+    "category": "Step 2: 正規表現入門（reモジュール）",
+    "title": "第6問：すべての数字を抜き出す（re.findall と \\d+）",
+    "description": "<h4>【re.findall と量指定子 +】</h4><ul><li><code>re.findall(パターン, 文字列)</code>：パターンに一致する部分を<strong>すべて見つけてリストで返します</strong>。</li><li><code>\\d+</code>：<code>\\d</code>（数字1文字）の後ろに <code>+</code>（1回以上の繰り返し）を付けると、「1桁以上の連続した数字のカタマリ」を表します。</li></ul><h4>【使用例】</h4><pre><code>import re\nnums = re.findall(r\"\\d+\", \"りんご3個、みかん12個\")\nprint(nums)  # ['3', '12']</code></pre>",
+    "task": "<p>文字列 <code>log = \"国語85点、数学92点、英語78点\"</code> から、<code>re.findall(r\"\\d+\", log)</code> ですべての点数を抜き出してリストとして出力してください。</p>",
+    "initial_code": "import re\nlog = \"国語85点、数学92点、英語78点\"\n# re.findall() で数字のリストを抜き出して出力してください\n",
+    "expected_output": "['85', '92', '78']",
+    "model_answer": "import re\nlog = \"国語85点、数学92点、英語78点\"\nprint(re.findall(r\"\\d+\", log))"
+  },
+  {
+    "id": 7,
+    "category": "Step 2: 正規表現入門（reモジュール）",
+    "title": "第7問：桁数を指定したパターン（郵便番号の抽出）",
+    "description": "<h4>【回数を指定する {n}】</h4><p><code>\\d\\d\\d</code> のように同じ記号を何度も書く代わりに、<code>\\d{3}</code> と書くと「数字がちょうど3桁」を表せます。<br>たとえば日本の郵便番号は <code>r\"\\d{3}-\\d{4}\"</code> で表現できます。</p><h4>【使用例】</h4><pre><code>import re\ntext = \"〒669-1595 兵庫県三田市\"\nprint(re.findall(r\"\\d{3}-\\d{4}\", text))  # ['669-1595']</code></pre>",
+    "task": "<p>文章 <code>addr = \"学校: 669-1501 / 図書館: 669-1529 / 内線: 12-345\"</code> から、郵便番号（数字3桁-数字4桁）だけをすべて抜き出してリストで出力してください。</p>",
+    "initial_code": "import re\naddr = \"学校: 669-1501 / 図書館: 669-1529 / 内線: 12-345\"\n# 郵便番号パターンを re.findall() で抽出してください\n",
+    "expected_output": "['669-1501', '669-1529']",
+    "model_answer": "import re\naddr = \"学校: 669-1501 / 図書館: 669-1529 / 内線: 12-345\"\nprint(re.findall(r\"\\d{3}-\\d{4}\", addr))"
+  },
+  {
+    "id": 8,
+    "category": "Step 2: 正規表現入門（reモジュール）",
+    "title": "第8問：パターンに合う部分を置換する（re.sub）",
+    "description": "<h4>【re.sub による一括置換】</h4><p><code>re.sub(パターン, 置換後の文字, 対象文字列)</code> を使うと、パターンに一致した箇所をすべて別の文字に置き換えられます。個人情報（電話番号など）の伏せ字（マスキング）にもよく使われます。</p><h4>【使用例】</h4><pre><code>import re\nmasked = re.sub(r\"\\d\", \"*\", \"暗証番号: 1234\")\nprint(masked)  # 暗証番号: ****</code></pre>",
+    "task": "<p>文字列 <code>msg = \"連絡先: 090-1234-5678（担当: 田中）\"</code> の中にあるすべての数字（<code>\\d</code>）を <code>\"X\"</code> に置き換えて出力してください。</p>",
+    "initial_code": "import re\nmsg = \"連絡先: 090-1234-5678（担当: 田中）\"\n# re.sub() で数字をすべて X に置き換えて出力してください\n",
+    "expected_output": "連絡先: XXX-XXXX-XXXX（担当: 田中）",
+    "model_answer": "import re\nmsg = \"連絡先: 090-1234-5678（担当: 田中）\"\nprint(re.sub(r\"\\d\", \"X\", msg))"
+  },
+  {
+    "id": 9,
+    "category": "Step 2: 正規表現入門（reモジュール）",
+    "title": "第9問：形式チェック（^ と $ と文字クラス）",
+    "description": "<h4>【文字列全体のルールをチェックする】</h4><ul><li><code>^</code>：文字列の先頭を表す</li><li><code>$</code>：文字列の末尾を表す</li><li><code>[a-z0-9]</code>：小文字の英字または数字の1文字を表す（文字クラス）</li></ul><p><code>^</code> と <code>$</code> で挟むことで、「文字列全体がルールにぴったり合っているか」を判定できます。</p><h4>【使用例】</h4><pre><code>import re\n# 小文字英字3文字ちょうどかチェック\nprint(bool(re.search(r\"^[a-z]{3}$\", \"abc\")))   # True\nprint(bool(re.search(r\"^[a-z]{3}$\", \"abcd\")))  # False</code></pre>",
+    "task": "<p>ユーザーIDのリスト <code>ids = [\"user01\", \"Admin1\", \"ab12\", \"abc12345\"]</code> の各IDが、<strong>「先頭から末尾まで、小文字の英字と数字だけで4文字以上6文字以下（<code>r\"^[a-z0-9]{4,6}$\"</code>）」</strong>に合致するか判定してください。<br>合致するIDだけを1行ずつ出力してください。</p>",
+    "initial_code": "import re\nids = [\"user01\", \"Admin1\", \"ab12\", \"abc12345\"]\n# 条件に合うIDだけを出力してください\n",
+    "expected_output": "user01\nab12",
+    "model_answer": "import re\nids = [\"user01\", \"Admin1\", \"ab12\", \"abc12345\"]\nfor uid in ids:\n    if re.search(r\"^[a-z0-9]{4,6}$\", uid):\n        print(uid)"
+  },
+  {
+    "id": 10,
+    "category": "Step 3: テキストファイルの読み書き",
+    "title": "第10問：ファイルを丸ごと読み込む（with open / read）",
+    "description": "<h4>【ファイル読み込みの基本：with open】</h4><p>ファイルを開くときは <code>with open(\"ファイル名\", \"r\", encoding=\"utf-8\") as f:</code> を使うのが鉄則です。<code>with</code> ブロックを抜けるとファイルが自動的に閉じられるため安全です。</p><ul><li><code>\"r\"</code>：読み込みモード（read）</li><li><code>f.read()</code>：ファイルの中身を丸ごと1つの文字列として読み込む</li></ul><h4>【使用例】</h4><pre><code>with open(\"sample.txt\", \"r\", encoding=\"utf-8\") as f:\n    text = f.read()\nprint(text)</code></pre>",
+    "task": "<p>用意されているファイル <code>hello.txt</code> を <code>with open()</code> で開き、<code>read()</code> で中身を読み込んで出力してください。</p>",
+    "setup_files": {
+      "hello.txt": "ファイル読み込み成功！\nPythonは楽しいですね。"
+    },
+    "initial_code": "# hello.txt を読み込んで中身を出力してください\n",
+    "expected_output": "ファイル読み込み成功！\nPythonは楽しいですね。",
+    "model_answer": "with open(\"hello.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()\nprint(content)"
+  },
+  {
+    "id": 11,
+    "category": "Step 3: テキストファイルの読み書き",
+    "title": "第11問：ファイルを1行ずつ処理する",
+    "description": "<h4>【1行ずつ読み込むループ】</h4><p>開いたファイル <code>f</code> は、そのまま <code>for line in f:</code> で1行ずつ取り出せます。<br>各行の末尾には改行文字 <code>\\n</code> が付いているため、<code>line.strip()</code> で取り除いてから処理するのが定番です。</p><h4>【使用例】</h4><pre><code>with open(\"nums.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        n = int(line.strip())</code></pre>",
+    "task": "<p>用意されているファイル <code>scores.txt</code> には、1行に1つずつ整数が書かれています。<br>1行ずつ読み込んで整数に変換し、すべての数値の合計を出力してください。</p>",
+    "setup_files": {
+      "scores.txt": "70\n85\n90\n65\n"
+    },
+    "initial_code": "total = 0\n# scores.txt を1行ずつ読み込んで合計を計算してください\n\nprint(total)",
+    "expected_output": "310",
+    "model_answer": "total = 0\nwith open(\"scores.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        total += int(line.strip())\nprint(total)"
+  },
+  {
+    "id": 12,
+    "category": "Step 3: テキストファイルの読み書き",
+    "title": "第12問：ファイルに新しく書き込む（モード w）",
+    "description": "<h4>【ファイル書き込みの基本】</h4><p>ファイルに文字を書き込むときはモードを <code>\"w\"</code>（write）にします。<code>f.write(\"文字\\n\")</code> で書き込みます（<code>print</code> と違い、改行 <code>\\n</code> は自分で付けます）。<br>※同じ名前のファイルがすでにある場合、<code>\"w\"</code> は中身をすべて上書き消去します。</p><h4>【使用例】</h4><pre><code>with open(\"memo.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"1行目\\n\")\n    f.write(\"2行目\\n\")</code></pre>",
+    "task": "<p>新しいファイル <code>diary.txt</code> を <code>\"w\"</code> モードで開き、1行目に <code>晴れ</code>、2行目に <code>Pythonを勉強した</code> と書き込んでください。<br>その後、用意されている確認用コードで中身が出力されるようにしましょう。</p>",
+    "initial_code": "# diary.txt に2行書き込んでください\n\n# 確認用（ここは変更しないでください）\nwith open(\"diary.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())",
+    "expected_output": "晴れ\nPythonを勉強した",
+    "model_answer": "with open(\"diary.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"晴れ\\n\")\n    f.write(\"Pythonを勉強した\\n\")\n\nwith open(\"diary.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())"
+  },
+  {
+    "id": 13,
+    "category": "Step 3: テキストファイルの読み書き",
+    "title": "第13問：ファイルの末尾に追記する（モード a）",
+    "description": "<h4>【追記モード \"a\"】</h4><p>既存のファイルの中身を消さずに、一番後ろに新しい行を追加したいときは <code>\"a\"</code>（append）モードを使います。ログの記録や買い物リストの追加に便利です。</p><h4>【使用例】</h4><pre><code>with open(\"list.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"バナナ\\n\")</code></pre>",
+    "task": "<p>用意されているファイル <code>shopping.txt</code> に、<code>\"a\"</code> モードで <code>牛乳</code>（改行つき）を末尾に追記してください。</p>",
+    "setup_files": {
+      "shopping.txt": "パン\n卵\n"
+    },
+    "initial_code": "# shopping.txt に「牛乳」を追記してください\n\n# 確認用（ここは変更しないでください）\nwith open(\"shopping.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())",
+    "expected_output": "パン\n卵\n牛乳",
+    "model_answer": "with open(\"shopping.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"牛乳\\n\")\n\nwith open(\"shopping.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())"
+  },
+  {
+    "id": 14,
+    "category": "Step 4: CSVとJSONの扱い",
+    "title": "第14問：CSVファイルを読み込む（csv.reader）",
+    "description": "<h4>【CSVファイルとは】</h4><p>表のデータをカンマ <code>,</code> で区切って保存したテキストファイルです（Excelなどでも開けます）。<br>Python標準の <code>csv</code> モジュールを使うと、1行ごとに自動でリストに変換して読み込めます。</p><h4>【使用例】</h4><pre><code>import csv\nwith open(\"data.csv\", \"r\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    for row in reader:\n        print(row)  # ['りんご', '120'] のようなリストになる</code></pre>",
+    "task": "<p>用意されている <code>items.csv</code> を <code>csv.reader</code> で読み込み、各行を <code>商品名: 価格円</code> の形式で出力してください。</p>",
+    "setup_files": {
+      "items.csv": "りんご,120\nみかん,80\nバナナ,150\n"
+    },
+    "initial_code": "import csv\n# items.csv を読み込んで「商品名: 価格円」の形式で出力してください\n",
+    "expected_output": "りんご: 120円\nみかん: 80円\nバナナ: 150円",
+    "model_answer": "import csv\nwith open(\"items.csv\", \"r\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    for row in reader:\n        print(f\"{row[0]}: {row[1]}円\")"
+  },
+  {
+    "id": 15,
+    "category": "Step 4: CSVとJSONの扱い",
+    "title": "第15問：ヘッダー付きCSVの集計（nextで1行目を飛ばす）",
+    "description": "<h4>【見出し行（ヘッダー）のスキップ】</h4><p>実務のCSVファイルは、1行目に <code>name,score</code> のような見出し（ヘッダー）が付いているのが一般的です。<br><code>header = next(reader)</code> をループの前に1回実行すると、1行目を読み飛ばして2行目のデータからループできます。</p>",
+    "task": "<p>用意されている <code>sales.csv</code>（1行目はヘッダー <code>item,amount</code>）を読み込み、2列目（<code>amount</code>）の合計金額を計算して出力してください。</p>",
+    "setup_files": {
+      "sales.csv": "item,amount\nノート,300\nペン,150\n定規,200\n"
+    },
+    "initial_code": "import csv\ntotal = 0\n# next(reader) でヘッダーを飛ばし、2列目の合計を計算してください\n\nprint(total)",
+    "expected_output": "650",
+    "model_answer": "import csv\ntotal = 0\nwith open(\"sales.csv\", \"r\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    next(reader)\n    for row in reader:\n        total += int(row[1])\nprint(total)"
+  },
+  {
+    "id": 16,
+    "category": "Step 4: CSVとJSONの扱い",
+    "title": "第16問：JSONファイルを読み込む（json.load）",
+    "description": "<h4>【JSON（ジェイソン）とは】</h4><p>Webアプリやゲームの設定ファイルで広く使われているデータ形式です。Pythonの辞書やリストとそっくりな見た目をしています。<br><code>json.load(f)</code> を使うと、JSONファイルをそのままPythonの辞書として読み込めます。</p><h4>【使用例】</h4><pre><code>import json\nwith open(\"config.json\", \"r\", encoding=\"utf-8\") as f:\n    data = json.load(f)\nprint(data[\"title\"])</code></pre>",
+    "task": "<p>用意されている <code>player.json</code> を <code>json.load()</code> で読み込み、<code>名前 (Lv.レベル)</code> の形式で出力してください。</p>",
+    "setup_files": {
+      "player.json": "{\"name\": \"アルス\", \"level\": 12, \"hp\": 180}"
+    },
+    "initial_code": "import json\n# player.json を読み込んで「名前 (Lv.レベル)」を出力してください\n",
+    "expected_output": "アルス (Lv.12)",
+    "model_answer": "import json\nwith open(\"player.json\", \"r\", encoding=\"utf-8\") as f:\n    player = json.load(f)\nprint(f\"{player['name']} (Lv.{player['level']})\")"
+  },
+  {
+    "id": 17,
+    "category": "Step 4: CSVとJSONの扱い",
+    "title": "第17問：辞書をJSONファイルに保存する（json.dump）",
+    "description": "<h4>【JSONへの書き出し】</h4><p>Pythonの辞書データをJSONファイルに保存するときは <code>json.dump(データ, f, ensure_ascii=False)</code> を使います。<br><code>ensure_ascii=False</code> を付けると、日本語が文字化け（エスケープ）せずそのまま読める形で保存されます。</p><h4>【使用例】</h4><pre><code>import json\ndata = {\"score\": 100, \"rank\": \"S\"}\nwith open(\"save.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(data, f, ensure_ascii=False)</code></pre>",
+    "task": "<p>辞書 <code>setting = {\"theme\": \"dark\", \"volume\": 75}</code> を <code>setting.json</code> に保存してください。<br>その後、確認用コードで <code>volume</code> が読み込まれて出力されるようにしましょう。</p>",
+    "initial_code": "import json\nsetting = {\"theme\": \"dark\", \"volume\": 75}\n# setting.json に保存してください\n\n# 確認用（ここは変更しないでください）\nwith open(\"setting.json\", \"r\", encoding=\"utf-8\") as f:\n    loaded = json.load(f)\nprint(loaded[\"theme\"], loaded[\"volume\"])",
+    "expected_output": "dark 75",
+    "model_answer": "import json\nsetting = {\"theme\": \"dark\", \"volume\": 75}\nwith open(\"setting.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(setting, f, ensure_ascii=False)\n\nwith open(\"setting.json\", \"r\", encoding=\"utf-8\") as f:\n    loaded = json.load(f)\nprint(loaded[\"theme\"], loaded[\"volume\"])"
+  },
+  {
+    "id": 18,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第18問：【復習】正規表現で合計金額を算出する",
+    "description": "",
+    "task": "<p>レシート文字列 <code>receipt = \"お茶120円、おにぎり150円、パン180円\"</code> から、<code>re.findall()</code> ですべての金額（数字）を抽出し、整数に変換して合計金額を出力してください。</p>",
+    "initial_code": "import re\nreceipt = \"お茶120円、おにぎり150円、パン180円\"\n# 数字を抽出して合計を出力してください\n",
+    "expected_output": "450",
+    "model_answer": "import re\nreceipt = \"お茶120円、おにぎり150円、パン180円\"\nnums = re.findall(r\"\\d+\", receipt)\ntotal = 0\nfor n in nums:\n    total += int(n)\nprint(total)"
+  },
+  {
+    "id": 19,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第19問：【復習】ログファイルからERROR行だけを抽出する",
+    "description": "",
+    "task": "<p>用意されている <code>app.log</code> を1行ずつ読み込み、<code>\"ERROR\"</code> を含む行だけを前後の空白・改行を取り除いて出力してください。</p>",
+    "setup_files": {
+      "app.log": "INFO: 起動しました\nERROR: 接続に失敗しました\nINFO: 再試行中\nERROR: タイムアウトしました\n"
+    },
+    "initial_code": "# app.log から ERROR を含む行だけを出力してください\n",
+    "expected_output": "ERROR: 接続に失敗しました\nERROR: タイムアウトしました",
+    "model_answer": "with open(\"app.log\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        if \"ERROR\" in line:\n            print(line.strip())"
+  },
+  {
+    "id": 20,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第20問：【復習】JSONデータの更新と保存",
+    "description": "",
+    "task": "<p>用意されている <code>score.json</code> を読み込み、<code>\"high_score\"</code> の値を <code>1500</code> に更新して同じファイル <code>score.json</code> に上書き保存してください。</p>",
+    "setup_files": {
+      "score.json": "{\"player\": \"ケン\", \"high_score\": 1000}"
+    },
+    "initial_code": "import json\n# score.json を読み込み、high_score を 1500 に更新して上書き保存してください\n\n# 確認用（ここは変更しないでください）\nwith open(\"score.json\", \"r\", encoding=\"utf-8\") as f:\n    result = json.load(f)\nprint(result[\"player\"], result[\"high_score\"])",
+    "expected_output": "ケン 1500",
+    "model_answer": "import json\nwith open(\"score.json\", \"r\", encoding=\"utf-8\") as f:\n    data = json.load(f)\ndata[\"high_score\"] = 1500\nwith open(\"score.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(data, f, ensure_ascii=False)\n\nwith open(\"score.json\", \"r\", encoding=\"utf-8\") as f:\n    result = json.load(f)\nprint(result[\"player\"], result[\"high_score\"])"
+  }
+]

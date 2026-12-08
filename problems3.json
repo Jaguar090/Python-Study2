@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1,
+    "category": "Step 1: クラスとインスタンスの基本",
+    "title": "第1問：設計図（クラス）から実体（インスタンス）を作る",
+    "description": "<h4>【クラスとは】</h4><p>データ（属性）と処理（メソッド）をひとまとめにした「設計図」を<strong>クラス</strong>と呼びます。設計図から作った1つ1つの実体を<strong>インスタンス</strong>と呼びます。</p><h4>【初期化メソッド __init__ と self】</h4><p><code>__init__(self, ...)</code> は、インスタンスが作られるときに自動で呼ばれる特別な関数です。<code>self</code> は「自分自身のインスタンス」を指します。</p><pre><code>class Dog:\n    def __init__(self, name):\n        self.name = name  # 自分のname属性に保存\n\npochi = Dog(\"ポチ\")       # インスタンスを作成\nprint(pochi.name)         # ポチ</code></pre>",
+    "task": "<p>名前 <code>name</code> とHP <code>hp</code> を受け取って属性（<code>self.name</code>, <code>self.hp</code>）に保存する <code>Hero</code> クラスを作成してください。<br>その後、<code>Hero(\"勇者\", 100)</code> を作成し、名前とHPを出力してください。</p>",
+    "initial_code": "class Hero:\n    def __init__(self, name, hp):\n        # self.name と self.hp を設定してください\n        pass\n\nh = Hero(\"勇者\", 100)\nprint(h.name, h.hp)",
+    "expected_output": "勇者 100",
+    "model_answer": "class Hero:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\nh = Hero(\"勇者\", 100)\nprint(h.name, h.hp)"
+  },
+  {
+    "id": 2,
+    "category": "Step 1: クラスとインスタンスの基本",
+    "title": "第2問：複数のインスタンスを作る",
+    "description": "<h4>【設計図1つで何体でも作れる】</h4><p>同じクラスから複数のインスタンスを作ると、それぞれが<strong>独立したデータ</strong>を持ちます。1体のデータを変えても、もう1体には影響しません。</p><pre><code>a = Hero(\"アリス\", 100)\nb = Hero(\"ボブ\", 80)\nprint(a.name, b.name)  # アリス ボブ</code></pre>",
+    "task": "<p>定義済みの <code>Item</code> クラスを使って、<code>\"りんご\"</code>（価格120）と <code>\"バナナ\"</code>（価格150）の2つのインスタンスを作り、2つの価格の合計を出力してください。</p>",
+    "initial_code": "class Item:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n# 2つのインスタンスを作成し、価格の合計を出力してください\n",
+    "expected_output": "270",
+    "model_answer": "class Item:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\nitem1 = Item(\"りんご\", 120)\nitem2 = Item(\"バナナ\", 150)\nprint(item1.price + item2.price)"
+  },
+  {
+    "id": 3,
+    "category": "Step 1: クラスとインスタンスの基本",
+    "title": "第3問：初期値を持つ属性",
+    "description": "<h4>【__init__ のデフォルト引数と固定初期値】</h4><p>クラスでも普通の関数と同じようにデフォルト引数が使えます。また、引数で受け取らずに <code>self.level = 1</code> のように最初から決まった値を入れることもよくあります。</p>",
+    "task": "<p><code>Student</code> クラスの <code>__init__(self, name, grade=1)</code> を完成させてください。さらに <code>self.points = 0</code> も初期設定してください。</p>",
+    "initial_code": "class Student:\n    def __init__(self, name, grade=1):\n        # name, grade, points(初期値0) を設定してください\n        pass\n\ns1 = Student(\"太郎\")\ns2 = Student(\"花子\", 3)\nprint(s1.name, s1.grade, s1.points)\nprint(s2.name, s2.grade, s2.points)",
+    "expected_output": "太郎 1 0\n花子 3 0",
+    "model_answer": "class Student:\n    def __init__(self, name, grade=1):\n        self.name = name\n        self.grade = grade\n        self.points = 0\n\ns1 = Student(\"太郎\")\ns2 = Student(\"花子\", 3)\nprint(s1.name, s1.grade, s1.points)\nprint(s2.name, s2.grade, s2.points)"
+  },
+  {
+    "id": 4,
+    "category": "Step 1: クラスとインスタンスの基本",
+    "title": "第4問：メソッドを定義する（クラスの中の関数）",
+    "description": "<h4>【メソッドとは】</h4><p>クラスの中に定義する関数を<strong>メソッド</strong>と呼びます。メソッドの第1引数には必ず <code>self</code> を書きますが、呼び出すときは <code>self</code> を渡しません。</p><pre><code>class Cat:\n    def __init__(self, name):\n        self.name = name\n    def meow(self):\n        print(f\"{self.name}「ニャー！」\")\n\ntama = Cat(\"タマ\")\ntama.meow()  # タマ「ニャー！」</code></pre>",
+    "task": "<p><code>Robot</code> クラスに、<code>私は〇〇です</code> と出力するメソッド <code>introduce(self)</code> を追加し、呼び出してください。</p>",
+    "initial_code": "class Robot:\n    def __init__(self, name):\n        self.name = name\n\n    # introduce(self) メソッドを追加してください\n\nr = Robot(\"アイボ\")\nr.introduce()",
+    "expected_output": "私はアイボです",
+    "model_answer": "class Robot:\n    def __init__(self, name):\n        self.name = name\n\n    def introduce(self):\n        print(f\"私は{self.name}です\")\n\nr = Robot(\"アイボ\")\nr.introduce()"
+  },
+  {
+    "id": 5,
+    "category": "Step 2: メソッドと状態の管理",
+    "title": "第5問：自分のデータを書き換えるメソッド（ダメージ処理）",
+    "description": "<h4>【状態の更新】</h4><p>メソッドの中から <code>self.hp -= amount</code> のように書くと、自分自身の属性（状態）を変化させることができます。</p>",
+    "task": "<p><code>Monster</code> クラスに、受け取った <code>dmg</code> の分だけ <code>self.hp</code> を減らすメソッド <code>take_damage(self, dmg)</code> を作成してください。ただしHPが0未満になったら <code>0</code> に止めてください。</p>",
+    "initial_code": "class Monster:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    def take_damage(self, dmg):\n        # HPを減らし、0未満なら0にしてください\n        pass\n\nslime = Monster(\"スライム\", 30)\nslime.take_damage(12)\nprint(slime.hp)\nslime.take_damage(50)\nprint(slime.hp)",
+    "expected_output": "18\n0",
+    "model_answer": "class Monster:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    def take_damage(self, dmg):\n        self.hp -= dmg\n        if self.hp < 0:\n            self.hp = 0\n\nslime = Monster(\"スライム\", 30)\nslime.take_damage(12)\nprint(slime.hp)\nslime.take_damage(50)\nprint(slime.hp)"
+  },
+  {
+    "id": 6,
+    "category": "Step 2: メソッドと状態の管理",
+    "title": "第6問：上限のある回復メソッド",
+    "description": "<h4>【複数の属性を組み合わせる】</h4><p>現在HP（<code>self.hp</code>）と最大HP（<code>self.max_hp</code>）の両方を属性として持っておくと、「回復しても最大HPを超えない」といったルールをメソッド内に閉じ込められます。</p>",
+    "task": "<p><code>Player</code> クラスに、<code>amount</code> だけ <code>self.hp</code> を増やすメソッド <code>heal(self, amount)</code> を作成してください。ただし <code>self.max_hp</code> を超える場合は <code>self.max_hp</code> に揃えてください。</p>",
+    "initial_code": "class Player:\n    def __init__(self, hp, max_hp):\n        self.hp = hp\n        self.max_hp = max_hp\n\n    def heal(self, amount):\n        # 最大HPを超えないように回復させてください\n        pass\n\np = Player(60, 100)\np.heal(25)\nprint(p.hp)\np.heal(50)\nprint(p.hp)",
+    "expected_output": "85\n100",
+    "model_answer": "class Player:\n    def __init__(self, hp, max_hp):\n        self.hp = hp\n        self.max_hp = max_hp\n\n    def heal(self, amount):\n        self.hp += amount\n        if self.hp > self.max_hp:\n            self.hp = self.max_hp\n\np = Player(60, 100)\np.heal(25)\nprint(p.hp)\np.heal(50)\nprint(p.hp)"
+  },
+  {
+    "id": 7,
+    "category": "Step 2: メソッドと状態の管理",
+    "title": "第7問：お小遣い帳クラス（入金と出金）",
+    "description": "<h4>【身近なものをクラスにする】</h4><p>財布やお小遣い帳も「残高（<code>balance</code>）」というデータと、「入れる（<code>deposit</code>）」「使う（<code>spend</code>）」という操作を持つ立派なクラスです。</p>",
+    "task": "<p><code>Wallet</code> クラスの <code>deposit(self, amount)</code>（残高を増やす）と <code>spend(self, amount)</code>（残高が足りれば引いて <code>True</code>、足りなければ引かずに <code>False</code> を返す）を完成させてください。</p>",
+    "initial_code": "class Wallet:\n    def __init__(self, balance):\n        self.balance = balance\n\n    def deposit(self, amount):\n        pass\n\n    def spend(self, amount):\n        pass\n\nw = Wallet(500)\nw.deposit(300)\nprint(w.spend(600), w.balance)\nprint(w.spend(500), w.balance)",
+    "expected_output": "True 200\nFalse 200",
+    "model_answer": "class Wallet:\n    def __init__(self, balance):\n        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance += amount\n\n    def spend(self, amount):\n        if self.balance >= amount:\n            self.balance -= amount\n            return True\n        return False\n\nw = Wallet(500)\nw.deposit(300)\nprint(w.spend(600), w.balance)\nprint(w.spend(500), w.balance)"
+  },
+  {
+    "id": 8,
+    "category": "Step 2: メソッドと状態の管理",
+    "title": "第8問：状態を判定して返すメソッド",
+    "description": "<h4>【判定用メソッド】</h4><p>「生きているか（<code>is_alive</code>）」「合格か（<code>is_passed</code>）」のように、現在の状態から <code>True</code> / <code>False</code> を返すメソッドを作ると、呼び出し側のコードがとても読みやすくなります。</p>",
+    "task": "<p><code>Rectangle</code> クラスに、面積を返す <code>area(self)</code> と、正方形（幅と高さが等しい）なら <code>True</code> を返す <code>is_square(self)</code> を実装してください。</p>",
+    "initial_code": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        pass\n\n    def is_square(self):\n        pass\n\nr1 = Rectangle(4, 6)\nr2 = Rectangle(5, 5)\nprint(r1.area(), r1.is_square())\nprint(r2.area(), r2.is_square())",
+    "expected_output": "24 False\n25 True",
+    "model_answer": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\n    def is_square(self):\n        return self.width == self.height\n\nr1 = Rectangle(4, 6)\nr2 = Rectangle(5, 5)\nprint(r1.area(), r1.is_square())\nprint(r2.area(), r2.is_square())"
+  },
+  {
+    "id": 9,
+    "category": "Step 3: 複数オブジェクトの連携と管理",
+    "title": "第9問：インスタンスをリストで管理する",
+    "description": "<h4>【オブジェクトのリスト】</h4><p>クラスのインスタンスも数値や文字列と同じようにリストに入れ、<code>for</code> 文でまとめて処理できます。</p><pre><code>items = [Item(\"ペン\", 100), Item(\"ノート\", 200)]\nfor it in items:\n    print(it.name)</code></pre>",
+    "task": "<p><code>Student</code> インスタンスのリスト <code>students</code> から、点数が <code>80</code> 点以上の生徒の名前だけを1行ずつ出力してください。</p>",
+    "initial_code": "class Student:\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\n\nstudents = [\n    Student(\"アキラ\", 75),\n    Student(\"ミサキ\", 88),\n    Student(\"ハルト\", 92),\n    Student(\"ユイ\", 65)\n]\n# 80点以上の生徒の名前を出力してください\n",
+    "expected_output": "ミサキ\nハルト",
+    "model_answer": "class Student:\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\n\nstudents = [\n    Student(\"アキラ\", 75),\n    Student(\"ミサキ\", 88),\n    Student(\"ハルト\", 92),\n    Student(\"ユイ\", 65)\n]\nfor s in students:\n    if s.score >= 80:\n        print(s.name)"
+  },
+  {
+    "id": 10,
+    "category": "Step 3: 複数オブジェクトの連携と管理",
+    "title": "第10問：オブジェクト同士のやり取り（攻撃メソッド）",
+    "description": "<h4>【別のインスタンスを引数に受け取る】</h4><p>メソッドの引数に「別のインスタンス（例: <code>target</code>）」を渡すと、キャラクター同士のバトルや口座間の送金などが自然に書けます。</p><pre><code>def attack(self, target):\n    target.hp -= self.power</code></pre>",
+    "task": "<p><code>Fighter</code> クラスに、相手 <code>target</code> のHPを自分の <code>self.atk</code> だけ減らすメソッド <code>attack(self, target)</code> を作成してください。</p>",
+    "initial_code": "class Fighter:\n    def __init__(self, name, hp, atk):\n        self.name = name\n        self.hp = hp\n        self.atk = atk\n\n    def attack(self, target):\n        # target の hp を self.atk だけ減らしてください\n        pass\n\nhero = Fighter(\"勇者\", 100, 25)\ngoblin = Fighter(\"ゴブリン\", 60, 10)\nhero.attack(goblin)\nprint(goblin.hp)",
+    "expected_output": "35",
+    "model_answer": "class Fighter:\n    def __init__(self, name, hp, atk):\n        self.name = name\n        self.hp = hp\n        self.atk = atk\n\n    def attack(self, target):\n        target.hp -= self.atk\n\nhero = Fighter(\"勇者\", 100, 25)\ngoblin = Fighter(\"ゴブリン\", 60, 10)\nhero.attack(goblin)\nprint(goblin.hp)"
+  },
+  {
+    "id": 11,
+    "category": "Step 3: 複数オブジェクトの連携と管理",
+    "title": "第11問：クラス全体で共有するデータ（クラス変数）",
+    "description": "<h4>【クラス変数とは】</h4><p><code>__init__</code> の外側（クラスの直下）に定義した変数を<strong>クラス変数</strong>と呼び、そのクラスから作られたすべてのインスタンスで共有されます。消費税率や「作成したインスタンスの総数」などを管理するときに使います。</p><pre><code>class Enemy:\n    count = 0  # クラス変数\n    def __init__(self):\n        Enemy.count += 1</code></pre>",
+    "task": "<p><code>Ticket</code> クラスがインスタンス化されるたびに、クラス変数 <code>Ticket.issued</code> を1ずつ増やすように <code>__init__</code> を完成させてください。</p>",
+    "initial_code": "class Ticket:\n    issued = 0\n\n    def __init__(self, owner):\n        self.owner = owner\n        # クラス変数 Ticket.issued を1増やしてください\n\nt1 = Ticket(\"太郎\")\nt2 = Ticket(\"花子\")\nt3 = Ticket(\"次郎\")\nprint(Ticket.issued)",
+    "expected_output": "3",
+    "model_answer": "class Ticket:\n    issued = 0\n\n    def __init__(self, owner):\n        self.owner = owner\n        Ticket.issued += 1\n\nt1 = Ticket(\"太郎\")\nt2 = Ticket(\"花子\")\nt3 = Ticket(\"次郎\")\nprint(Ticket.issued)"
+  },
+  {
+    "id": 12,
+    "category": "Step 3: 複数オブジェクトの連携と管理",
+    "title": "第12問：クラスの中に別のオブジェクトを持つ（コンポジション）",
+    "description": "<h4>【クラスの組み合わせ】</h4><p>「買い物かご（<code>Cart</code>）の中に複数の商品（<code>Item</code>）を入れる」ように、あるクラスの属性として別のクラスのインスタンス（やリスト）を持つ設計をよく使います。</p>",
+    "task": "<p><code>Cart</code> クラスの <code>add(self, item)</code>（<code>self.items</code> に追加）と、全商品の合計価格を返す <code>total_price(self)</code> を完成させてください。</p>",
+    "initial_code": "class Item:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        pass\n\n    def total_price(self):\n        pass\n\ncart = Cart()\ncart.add(Item(\"ノート\", 180))\ncart.add(Item(\"ペン\", 120))\ncart.add(Item(\"消しゴム\", 100))\nprint(cart.total_price())",
+    "expected_output": "400",
+    "model_answer": "class Item:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total_price(self):\n        total = 0\n        for it in self.items:\n            total += it.price\n        return total\n\ncart = Cart()\ncart.add(Item(\"ノート\", 180))\ncart.add(Item(\"ペン\", 120))\ncart.add(Item(\"消しゴム\", 100))\nprint(cart.total_price())"
+  },
+  {
+    "id": 13,
+    "category": "Step 4: 継承と特殊メソッド",
+    "title": "第13問：クラスの継承（親クラスの機能を引き継ぐ）",
+    "description": "<h4>【継承（けいしょう）とは】</h4><p>既存のクラス（親クラス）の機能をそのまま引き継いで、新しいクラス（子クラス）を作る仕組みです。<code>class 子クラス(親クラス):</code> と書きます。</p><pre><code>class Animal:\n    def __init__(self, name):\n        self.name = name\n    def eat(self):\n        print(f\"{self.name}はごはんを食べた\")\n\nclass Dog(Animal):\n    def bark(self):\n        print(f\"{self.name}「ワン！」\")</code></pre>",
+    "task": "<p>親クラス <code>Animal</code> を継承した <code>Bird</code> クラスを作成し、<code>〇〇は空を飛んだ</code> と出力するメソッド <code>fly(self)</code> を追加してください。</p>",
+    "initial_code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def sleep(self):\n        print(f\"{self.name}は眠った\")\n\n# Animal を継承した Bird クラスを作成してください\n\nb = Bird(\"ピーちゃん\")\nb.sleep()\nb.fly()",
+    "expected_output": "ピーちゃんは眠った\nピーちゃんは空を飛んだ",
+    "model_answer": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def sleep(self):\n        print(f\"{self.name}は眠った\")\n\nclass Bird(Animal):\n    def fly(self):\n        print(f\"{self.name}は空を飛んだ\")\n\nb = Bird(\"ピーちゃん\")\nb.sleep()\nb.fly()"
+  },
+  {
+    "id": 14,
+    "category": "Step 4: 継承と特殊メソッド",
+    "title": "第14問：メソッドのオーバーライド（上書き）",
+    "description": "<h4>【オーバーライドとは】</h4><p>親クラスと同じ名前のメソッドを子クラスで定義し直すと、子クラス専用の動きに<strong>上書き（オーバーライド）</strong>できます。</p>",
+    "task": "<p><code>Character</code> クラスを継承した <code>Wizard</code> クラスで <code>attack(self)</code> をオーバーライドし、<code>〇〇は魔法を唱えた！</code> と出力するようにしてください。</p>",
+    "initial_code": "class Character:\n    def __init__(self, name):\n        self.name = name\n\n    def attack(self):\n        print(f\"{self.name}は攻撃した！\")\n\nclass Wizard(Character):\n    # attack(self) をオーバーライドしてください\n    pass\n\nc = Character(\"戦士\")\nw = Wizard(\"魔法使い\")\nc.attack()\nw.attack()",
+    "expected_output": "戦士は攻撃した！\n魔法使いは魔法を唱えた！",
+    "model_answer": "class Character:\n    def __init__(self, name):\n        self.name = name\n\n    def attack(self):\n        print(f\"{self.name}は攻撃した！\")\n\nclass Wizard(Character):\n    def attack(self):\n        print(f\"{self.name}は魔法を唱えた！\")\n\nc = Character(\"戦士\")\nw = Wizard(\"魔法使い\")\nc.attack()\nw.attack()"
+  },
+  {
+    "id": 15,
+    "category": "Step 4: 継承と特殊メソッド",
+    "title": "第15問：親クラスの初期化を呼ぶ（super）",
+    "description": "<h4>【super().__init__() の役割】</h4><p>子クラスで新しい属性を追加したいとき、<code>__init__</code> を書き直すと親クラスの <code>__init__</code> が呼ばれなくなります。<br>そこで <code>super().__init__(引数)</code> を呼ぶことで、親の初期化処理を再利用しつつ子の属性を追加できます。</p><pre><code>class Wizard(Character):\n    def __init__(self, name, mp):\n        super().__init__(name)  # 親の初期化を呼ぶ\n        self.mp = mp            # 子だけの属性を追加</code></pre>",
+    "task": "<p><code>Character</code> を継承した <code>Mage</code> クラスの <code>__init__(self, name, hp, mp)</code> を <code>super().__init__(name, hp)</code> を使って完成させてください。</p>",
+    "initial_code": "class Character:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\nclass Mage(Character):\n    def __init__(self, name, hp, mp):\n        # super().__init__ を使って初期化し、self.mp を設定してください\n        pass\n\nm = Mage(\"メアリー\", 80, 50)\nprint(m.name, m.hp, m.mp)",
+    "expected_output": "メアリー 80 50",
+    "model_answer": "class Character:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\nclass Mage(Character):\n    def __init__(self, name, hp, mp):\n        super().__init__(name, hp)\n        self.mp = mp\n\nm = Mage(\"メアリー\", 80, 50)\nprint(m.name, m.hp, m.mp)"
+  },
+  {
+    "id": 16,
+    "category": "Step 4: 継承と特殊メソッド",
+    "title": "第16問：print() の表示をカスタマイズする（__str__）",
+    "description": "<h4>【特殊メソッド __str__】</h4><p>そのままインスタンスを <code>print(obj)</code> すると <code>&lt;__main__.Book object at ...&gt;</code> のような謎の文字が出ます。<br>クラスに <code>__str__(self)</code> メソッドを定義して文字列を <code>return</code> すると、<code>print(obj)</code> したときにその文字列が綺麗に表示されます。</p><pre><code>class Book:\n    def __init__(self, title):\n        self.title = title\n    def __str__(self):\n        return f\"『{self.title}』\"</code></pre>",
+    "task": "<p><code>Book</code> クラスに <code>__str__(self)</code> を追加し、<code>print(b)</code> したときに <code>『タイトル』 (著者)</code> の形式で表示されるようにしてください。</p>",
+    "initial_code": "class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\n    # __str__(self) を定義してください\n\nb = Book(\"Python入門\", \"山田\")\nprint(b)",
+    "expected_output": "『Python入門』 (山田)",
+    "model_answer": "class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\n    def __str__(self):\n        return f\"『{self.title}』 ({self.author})\"\n\nb = Book(\"Python入門\", \"山田\")\nprint(b)"
+  },
+  {
+    "id": 17,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第17問：【復習】カウンタクラスの作成",
+    "description": "",
+    "task": "<p>初期値 <code>0</code> から始まり、<code>up()</code> で1増え、<code>reset()</code> で0に戻る <code>Counter</code> クラスを作成してください（現在値は <code>self.value</code> に保存）。</p>",
+    "initial_code": "# Counter クラスを定義してください\n\nc = Counter()\nc.up()\nc.up()\nprint(c.value)\nc.reset()\nprint(c.value)",
+    "expected_output": "2\n0",
+    "model_answer": "class Counter:\n    def __init__(self):\n        self.value = 0\n\n    def up(self):\n        self.value += 1\n\n    def reset(self):\n        self.value = 0\n\nc = Counter()\nc.up()\nc.up()\nprint(c.value)\nc.reset()\nprint(c.value)"
+  },
+  {
+    "id": 18,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第18問：【復習】ペットクラスの空腹度管理",
+    "description": "",
+    "task": "<p><code>Pet</code> クラスは <code>name</code> と <code>hunger</code>（空腹度、初期値50）を持ちます。<br><code>feed(self, amount)</code> で <code>hunger</code> を減らし（0未満にはしない）、<code>__str__(self)</code> で <code>名前: 空腹度XX</code> を返すようにしてください。</p>",
+    "initial_code": "# Pet クラスを定義してください\n\np = Pet(\"ポチ\")\np.feed(30)\nprint(p)\np.feed(40)\nprint(p)",
+    "expected_output": "ポチ: 空腹度20\nポチ: 空腹度0",
+    "model_answer": "class Pet:\n    def __init__(self, name, hunger=50):\n        self.name = name\n        self.hunger = hunger\n\n    def feed(self, amount):\n        self.hunger -= amount\n        if self.hunger < 0:\n            self.hunger = 0\n\n    def __str__(self):\n        return f\"{self.name}: 空腹度{self.hunger}\"\n\np = Pet(\"ポチ\")\np.feed(30)\nprint(p)\np.feed(40)\nprint(p)"
+  },
+  {
+    "id": 19,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第19問：【復習】継承とsuperの活用（電動自転車）",
+    "description": "",
+    "task": "<p><code>Bike</code> クラスを継承した <code>EBike</code> クラスを作成してください。<br><code>__init__(self, speed, battery)</code> で <code>super().__init__(speed)</code> を呼んだうえで <code>self.battery = battery</code> を設定し、<code>info(self)</code> で <code>速度: XXkm/h, バッテリー: YY%</code> を出力してください。</p>",
+    "initial_code": "class Bike:\n    def __init__(self, speed):\n        self.speed = speed\n\n# EBike クラスを作成してください\n\neb = EBike(24, 80)\neb.info()",
+    "expected_output": "速度: 24km/h, バッテリー: 80%",
+    "model_answer": "class Bike:\n    def __init__(self, speed):\n        self.speed = speed\n\nclass EBike(Bike):\n    def __init__(self, speed, battery):\n        super().__init__(speed)\n        self.battery = battery\n\n    def info(self):\n        print(f\"速度: {self.speed}km/h, バッテリー: {self.battery}%\")\n\neb = EBike(24, 80)\neb.info()"
+  },
+  {
+    "id": 20,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第20問：【復習】パーティの合計HPを計算する",
+    "description": "",
+    "task": "<p><code>Member</code> インスタンスのリスト <code>party</code> を受け取り、メンバー全員の <code>hp</code> の合計を返す関数 <code>calc_party_hp(party)</code> を完成させてください。</p>",
+    "initial_code": "class Member:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\ndef calc_party_hp(party):\n    # 合計HPを返してください\n    pass\n\nparty = [Member(\"勇者\", 120), Member(\"戦士\", 150), Member(\"僧侶\", 90)]\nprint(calc_party_hp(party))",
+    "expected_output": "360",
+    "model_answer": "class Member:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\ndef calc_party_hp(party):\n    total = 0\n    for m in party:\n        total += m.hp\n    return total\n\nparty = [Member(\"勇者\", 120), Member(\"戦士\", 150), Member(\"僧侶\", 90)]\nprint(calc_party_hp(party))"
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1,
+    "category": "Step 1: 内包表記（リスト・辞書）",
+    "title": "第1問：リスト内包表記の基本",
+    "description": "<h4>【リスト内包表記とは】</h4><p><code>for</code> 文と <code>append()</code> を使って新しいリストを作る処理を、<strong>1行でスッキリ書ける</strong>Python特有の構文です。</p><pre><code># 通常の書き方\ndoubled = []\nfor x in [1, 2, 3]:\n    doubled.append(x * 2)\n\n# リスト内包表記\ndoubled = [x * 2 for x in [1, 2, 3]]  # [2, 4, 6]</code></pre>",
+    "task": "<p>リスト <code>nums = [1, 2, 3, 4, 5]</code> の各要素を2乗（<code>x ** 2</code>）した新しいリストを、リスト内包表記を使って作成し出力してください。</p>",
+    "initial_code": "nums = [1, 2, 3, 4, 5]\n# リスト内包表記で2乗のリストを作って出力してください\n",
+    "expected_output": "[1, 4, 9, 16, 25]",
+    "model_answer": "nums = [1, 2, 3, 4, 5]\nsquares = [x ** 2 for x in nums]\nprint(squares)"
+  },
+  {
+    "id": 2,
+    "category": "Step 1: 内包表記（リスト・辞書）",
+    "title": "第2問：条件付きリスト内包表記（if による絞り込み）",
+    "description": "<h4>【if を付けたリスト内包表記】</h4><p>後ろに <code>if 条件式</code> を付けると、条件に合う要素だけを抜き出せます。</p><pre><code># 偶数だけを抜き出す\nevens = [x for x in range(1, 7) if x % 2 == 0]\nprint(evens)  # [2, 4, 6]</code></pre>",
+    "task": "<p>リスト <code>scores = [45, 72, 58, 90, 60, 33, 85]</code> から、<strong>60点以上</strong>の点数だけを抜き出した新しいリストを、リスト内包表記で作成して出力してください。</p>",
+    "initial_code": "scores = [45, 72, 58, 90, 60, 33, 85]\n# リスト内包表記で60以上の要素だけを抽出して出力してください\n",
+    "expected_output": "[72, 90, 60, 85]",
+    "model_answer": "scores = [45, 72, 58, 90, 60, 33, 85]\npassed = [s for s in scores if s >= 60]\nprint(passed)"
+  },
+  {
+    "id": 3,
+    "category": "Step 1: 内包表記（リスト・辞書）",
+    "title": "第3問：文字列リストの一括加工",
+    "description": "<h4>【変換と絞り込みの組み合わせ】</h4><p>リスト内包表記では「変換（<code>w.upper()</code> など）」と「絞り込み（<code>if len(w) &gt;= 4</code> など）」を同時に行えます。</p><pre><code>words = [\"cat\", \"apple\", \"dog\", \"banana\"]\nlong_upper = [w.upper() for w in words if len(w) >= 4]\n# ['APPLE', 'BANANA']</code></pre>",
+    "task": "<p>リスト <code>names = [\"  alice \", \" bob\", \"charlie  \"]</code> の各要素から前後の空白を取り除き（<code>strip()</code>）、先頭だけ大文字にした（<code>capitalize()</code>）新しいリストを内包表記で作って出力してください。</p>",
+    "initial_code": "names = [\"  alice \", \" bob\", \"charlie  \"]\n# strip() と capitalize() を使ったリスト内包表記で出力してください\n",
+    "expected_output": "['Alice', 'Bob', 'Charlie']",
+    "model_answer": "names = [\"  alice \", \" bob\", \"charlie  \"]\nclean = [n.strip().capitalize() for n in names]\nprint(clean)"
+  },
+  {
+    "id": 4,
+    "category": "Step 1: 内包表記（リスト・辞書）",
+    "title": "第4問：辞書内包表記",
+    "description": "<h4>【辞書内包表記とは】</h4><p>波かっこ <code>{キー: 値 for 変数 in データ}</code> を使うと、辞書も1行で作成・変換できます。</p><pre><code>words = [\"apple\", \"kiwi\"]\nlengths = {w: len(w) for w in words}\nprint(lengths)  # {'apple': 5, 'kiwi': 4}</code></pre>",
+    "task": "<p>価格辞書 <code>prices = {\"apple\": 100, \"banana\": 200, \"grape\": 300}</code> のすべての価格を1.1倍（整数 <code>p * 110 // 100</code>）にした新しい辞書を、辞書内包表記で作成して出力してください。</p>",
+    "initial_code": "prices = {\"apple\": 100, \"banana\": 200, \"grape\": 300}\n# 辞書内包表記で税込み価格の辞書を作成して出力してください\n",
+    "expected_output": "{'apple': 110, 'banana': 220, 'grape': 330}",
+    "model_answer": "prices = {\"apple\": 100, \"banana\": 200, \"grape\": 300}\ntax_prices = {k: v * 110 // 100 for k, v in prices.items()}\nprint(tax_prices)"
+  },
+  {
+    "id": 5,
+    "category": "Step 2: 便利な組み込み関数と lambda",
+    "title": "第5問：番号付きでループする（enumerate）",
+    "description": "<h4>【enumerate() 関数】</h4><p>リストをループするとき、「何番目か」と「要素の中身」を同時に取り出したい場合は <code>enumerate(リスト, start=1)</code> を使います。<code>start=1</code> を付けると1始まりで番号を振ってくれます。</p><pre><code>fruits = [\"りんご\", \"みかん\"]\nfor i, f in enumerate(fruits, start=1):\n    print(f\"{i}. {f}\")\n# 1. りんご\n# 2. みかん</code></pre>",
+    "task": "<p>リスト <code>ranking = [\"太郎\", \"花子\", \"次郎\"]</code> に対し、<code>enumerate(ranking, start=1)</code> を使って <code>1位: 太郎</code> のように1行ずつ出力してください。</p>",
+    "initial_code": "ranking = [\"太郎\", \"花子\", \"次郎\"]\n# enumerate() を使って順位つきで出力してください\n",
+    "expected_output": "1位: 太郎\n2位: 花子\n3位: 次郎",
+    "model_answer": "ranking = [\"太郎\", \"花子\", \"次郎\"]\nfor rank, name in enumerate(ranking, start=1):\n    print(f\"{rank}位: {name}\")"
+  },
+  {
+    "id": 6,
+    "category": "Step 2: 便利な組み込み関数と lambda",
+    "title": "第6問：2つのリストをペアで回す（zip）",
+    "description": "<h4>【zip() 関数】</h4><p>同じ長さの2つのリストを先頭からペアにして同時に取り出したいときは <code>zip(リスト1, リスト2)</code> を使います。</p><pre><code>names = [\"国語\", \"数学\"]\nscores = [80, 95]\nfor sub, sc in zip(names, scores):\n    print(f\"{sub}: {sc}点\")</code></pre>",
+    "task": "<p>商品名リスト <code>items = [\"ペン\", \"ノート\", \"消しゴム\"]</code> と価格リスト <code>prices = [120, 200, 80]</code> を <code>zip()</code> で組み合わせ、<code>ペン = 120円</code> の形式で1行ずつ出力してください。</p>",
+    "initial_code": "items = [\"ペン\", \"ノート\", \"消しゴム\"]\nprices = [120, 200, 80]\n# zip() を使ってペアで出力してください\n",
+    "expected_output": "ペン = 120円\nノート = 200円\n消しゴム = 80円",
+    "model_answer": "items = [\"ペン\", \"ノート\", \"消しゴム\"]\nprices = [120, 200, 80]\nfor item, price in zip(items, prices):\n    print(f\"{item} = {price}円\")"
+  },
+  {
+    "id": 7,
+    "category": "Step 2: 便利な組み込み関数と lambda",
+    "title": "第7問：1行で作る小さな関数（lambda）",
+    "description": "<h4>【無名関数 lambda（ラムダ）】</h4><p><code>def</code> を使って名前を付けるほどでもない簡単な1行関数は、<code>lambda 引数: 式</code> と書けます。</p><pre><code>add = lambda a, b: a + b\nprint(add(3, 5))  # 8</code></pre>",
+    "task": "<p>数値 <code>x</code> を受け取って <code>x * 3</code> を返す無名関数を <code>lambda</code> で作り、変数 <code>triple</code> に代入してください。その後 <code>triple(7)</code> の結果を出力してください。</p>",
+    "initial_code": "# lambda を使って triple を定義し、triple(7) を出力してください\n",
+    "expected_output": "21",
+    "model_answer": "triple = lambda x: x * 3\nprint(triple(7))"
+  },
+  {
+    "id": 8,
+    "category": "Step 2: 便利な組み込み関数と lambda",
+    "title": "第8問：好きな基準で並び替える（sorted と key=lambda）",
+    "description": "<h4>【lambda の一番よくある使い道】</h4><p><code>sorted(リスト, key=lambda x: 基準)</code> と書くと、「タプルの2番目の値（点数）で並び替え」「文字数順で並び替え」などが1行で書けます。</p><pre><code>players = [(\"太郎\", 70), (\"花子\", 95), (\"次郎\", 80)]\n# 点数(x[1])の大きい順（reverse=True）に並び替え\nranked = sorted(players, key=lambda x: x[1], reverse=True)</code></pre>",
+    "task": "<p>生徒と点数のリスト <code>data = [(\"A\", 65), (\"B\", 92), (\"C\", 78)]</code> を、<code>sorted()</code> と <code>key=lambda x: x[1]</code> を使って<strong>点数の高い順（降順）</strong>に並び替え、リストをそのまま出力してください。</p>",
+    "initial_code": "data = [(\"A\", 65), (\"B\", 92), (\"C\", 78)]\n# 点数の高い順に並び替えて出力してください\n",
+    "expected_output": "[('B', 92), ('C', 78), ('A', 65)]",
+    "model_answer": "data = [(\"A\", 65), (\"B\", 92), (\"C\", 78)]\nranked = sorted(data, key=lambda x: x[1], reverse=True)\nprint(ranked)"
+  },
+  {
+    "id": 9,
+    "category": "Step 3: イテレータとジェネレータ",
+    "title": "第9問：イテレータの基本（iter と next）",
+    "description": "<h4>【イテレータとは】</h4><p>リストなどのデータから「<strong>今どこまで読んだか</strong>を覚えながら、1つずつ順番に取り出す仕組み」を<strong>イテレータ</strong>と呼びます。実は普段の <code>for</code> 文の裏側でもこれが動いています。</p><ul><li><code>it = iter(リスト)</code>：イテレータを作る</li><li><code>next(it)</code>：次の要素を1つだけ取り出す</li></ul><pre><code>it = iter([\"赤\", \"青\", \"黄\"])\nprint(next(it))  # 赤\nprint(next(it))  # 青</code></pre>",
+    "task": "<p>リスト <code>colors = [\"Red\", \"Green\", \"Blue\"]</code> から <code>iter()</code> でイテレータ <code>it</code> を作り、<code>next(it)</code> を2回呼び出して最初の2色を1行ずつ出力してください。</p>",
+    "initial_code": "colors = [\"Red\", \"Green\", \"Blue\"]\n# iter() と next() を使って最初の2色を出力してください\n",
+    "expected_output": "Red\nGreen",
+    "model_answer": "colors = [\"Red\", \"Green\", \"Blue\"]\nit = iter(colors)\nprint(next(it))\nprint(next(it))"
+  },
+  {
+    "id": 10,
+    "category": "Step 3: イテレータとジェネレータ",
+    "title": "第10問：ジェネレータ関数を作る（yield の基本）",
+    "description": "<h4>【ジェネレータと yield】</h4><p>関数の中で <code>return</code> の代わりに <code>yield 値</code> を使うと、<strong>ジェネレータ関数</strong>になります。<br><code>yield</code> に到達すると値を1つ返して<strong>そこで一時停止</strong>し、次に <code>next()</code> が呼ばれたときに続きから再開します。大量のデータを一気にメモリに載せずに済むため非常に省メモリです。</p><pre><code>def simple_gen():\n    yield \"1番目\"\n    yield \"2番目\"\n\ng = simple_gen()\nprint(next(g))  # 1番目\nprint(next(g))  # 2番目</code></pre>",
+    "task": "<p>呼び出されるたびに <code>\"朝\"</code>、<code>\"昼\"</code>、<code>\"夜\"</code> を順に <code>yield</code> するジェネレータ関数 <code>time_of_day()</code> を作成し、<code>for</code> 文ですべて出力してください。</p>",
+    "initial_code": "def time_of_day():\n    # yield を使って「朝」「昼」「夜」を順に返してください\n    pass\n\nfor t in time_of_day():\n    print(t)",
+    "expected_output": "朝\n昼\n夜",
+    "model_answer": "def time_of_day():\n    yield \"朝\"\n    yield \"昼\"\n    yield \"夜\"\n\nfor t in time_of_day():\n    print(t)"
+  },
+  {
+    "id": 11,
+    "category": "Step 3: イテレータとジェネレータ",
+    "title": "第11問：ループを使ったジェネレータ（カウントダウン）",
+    "description": "<h4>【ループ × yield】</h4><p><code>while</code> や <code>for</code> の中で <code>yield</code> を使うと、必要な分だけ次々と値を生み出すジェネレータを簡単に作れます。</p><pre><code>def even_numbers(limit):\n    n = 2\n    while n <= limit:\n        yield n\n        n += 2</code></pre>",
+    "task": "<p>整数 <code>start</code> から <code>1</code> まで1つずつ減らしながら値を <code>yield</code> するジェネレータ関数 <code>countdown(start)</code> を作成してください。<br>その後 <code>for num in countdown(4):</code> で出力してください。</p>",
+    "initial_code": "def countdown(start):\n    # start から 1 まで yield するループを書いてください\n    pass\n\nfor num in countdown(4):\n    print(num)",
+    "expected_output": "4\n3\n2\n1",
+    "model_answer": "def countdown(start):\n    n = start\n    while n >= 1:\n        yield n\n        n -= 1\n\nfor num in countdown(4):\n    print(num)"
+  },
+  {
+    "id": 12,
+    "category": "Step 3: イテレータとジェネレータ",
+    "title": "第12問：ジェネレータ式で省メモリ計算",
+    "description": "<h4>【ジェネレータ式】</h4><p>リスト内包表記の角かっこ <code>[...]</code> を丸かっこ <code>(...)</code> に変えると、リストを丸ごと作らずに1つずつ値を生成する<strong>ジェネレータ式</strong>になります。<code>sum()</code> の中にそのまま渡せて便利です。</p><pre><code># 1〜100の2乗の合計をリストを作らず計算\ntotal = sum(x * x for x in range(1, 6))</code></pre>",
+    "task": "<p><code>1</code> から <code>10</code> までの整数のうち、<strong>偶数だけの2乗の合計</strong>（<code>2² + 4² + 6² + 8² + 10²</code>）を、<code>sum()</code> とジェネレータ式を使って1行で計算し出力してください。</p>",
+    "initial_code": "# sum() とジェネレータ式を使って偶数の2乗の合計を出力してください\n",
+    "expected_output": "220",
+    "model_answer": "print(sum(x ** 2 for x in range(1, 11) if x % 2 == 0))"
+  },
+  {
+    "id": 13,
+    "category": "Step 4: デコレータ入門",
+    "title": "第13問：関数を引数として渡す（デコレータの準備）",
+    "description": "<h4>【関数も「値」の1つ】</h4><p>Pythonでは、関数そのものを変数に入れたり、別の関数の引数として渡したりできます（カッコ <code>()</code> を付けずに渡すのがポイント）。これがデコレータの土台になります。</p><pre><code>def hello():\n    print(\"こんにちは\")\n\ndef run_twice(func):\n    func()\n    func()\n\nrun_twice(hello)  # hello が2回実行される</code></pre>",
+    "task": "<p>引数で受け取った関数 <code>func</code> の実行前に <code>\"--- 開始 ---\"</code>、実行後に <code>\"--- 終了 ---\"</code> を出力する関数 <code>run_with_log(func)</code> を作成し、<code>say_ok</code> を渡して実行してください。</p>",
+    "initial_code": "def say_ok():\n    print(\"OK!\")\n\ndef run_with_log(func):\n    # 前後にログを出して func() を実行してください\n    pass\n\nrun_with_log(say_ok)",
+    "expected_output": "--- 開始 ---\nOK!\n--- 終了 ---",
+    "model_answer": "def say_ok():\n    print(\"OK!\")\n\ndef run_with_log(func):\n    print(\"--- 開始 ---\")\n    func()\n    print(\"--- 終了 ---\")\n\nrun_with_log(say_ok)"
+  },
+  {
+    "id": 14,
+    "category": "Step 4: デコレータ入門",
+    "title": "第14問：関数を包んで新しい関数を返す（ラッパー）",
+    "description": "<h4>【関数の中で関数を定義する】</h4><p>受け取った関数 <code>func</code> に「追加機能」をくっつけた新しい関数 <code>wrapper</code> を中で作って <code>return wrapper</code> することで、元の関数をパワーアップできます。</p><pre><code>def add_stars(func):\n    def wrapper():\n        print(\"***\")\n        func()\n        print(\"***\")\n    return wrapper</code></pre>",
+    "task": "<p><code>add_border(func)</code> は、<code>func()</code> の前後に <code>\"=====\"</code> を出力する新しい関数 <code>wrapper</code> を返します。<br><code>wrapper</code> の中身を完成させてください。</p>",
+    "initial_code": "def add_border(func):\n    def wrapper():\n        # 前後に \"=====\" を出力し、間で func() を呼んでください\n        pass\n    return wrapper\n\ndef greet():\n    print(\"Hello!\")\n\ndecorated = add_border(greet)\ndecorated()",
+    "expected_output": "=====\nHello!\n=====",
+    "model_answer": "def add_border(func):\n    def wrapper():\n        print(\"=====\")\n        func()\n        print(\"=====\")\n    return wrapper\n\ndef greet():\n    print(\"Hello!\")\n\ndecorated = add_border(greet)\ndecorated()"
+  },
+  {
+    "id": 15,
+    "category": "Step 4: デコレータ入門",
+    "title": "第15問：@デコレータ 構文を使ってみよう",
+    "description": "<h4>【@デコレータ とは】</h4><p>前問の <code>greet = add_border(greet)</code> を、関数定義の真上に <code>@add_border</code> と書くだけで自動的にやってくれる便利な記号が<strong>デコレータ</strong>です。Webフレームワークやテストツールで頻繁に登場します。</p><pre><code>@add_border\ndef greet():\n    print(\"Hello!\")\n\ngreet()  # 自動的に枠線付きで実行される！</code></pre>",
+    "task": "<p>用意されているデコレータ <code>@log_call</code> を関数 <code>start_game()</code> に付けて、呼び出したときに前後にログが表示されるようにしてください。</p>",
+    "initial_code": "def log_call(func):\n    def wrapper():\n        print(\"[START]\")\n        func()\n        print(\"[END]\")\n    return wrapper\n\n# ここに @log_call を付けて start_game を装飾してください\ndef start_game():\n    print(\"ゲーム開始！\")\n\nstart_game()",
+    "expected_output": "[START]\nゲーム開始！\n[END]",
+    "model_answer": "def log_call(func):\n    def wrapper():\n        print(\"[START]\")\n        func()\n        print(\"[END]\")\n    return wrapper\n\n@log_call\ndef start_game():\n    print(\"ゲーム開始！\")\n\nstart_game()"
+  },
+  {
+    "id": 16,
+    "category": "Step 4: デコレータ入門",
+    "title": "第16問：引数と戻り値のある関数へのデコレータ（*args, **kwargs）",
+    "description": "<h4>【どんな関数にも使えるデコレータ】</h4><p>コース1で学んだ <code>*args, **kwargs</code> を使うと、引数が何個あっても対応できる万能なデコレータが作れます。戻り値がある場合は <code>result = func(*args, **kwargs)</code> で受け取って <code>return result</code> します。</p><pre><code>def double_result(func):\n    def wrapper(*args, **kwargs):\n        result = func(*args, **kwargs)\n        return result * 2\n    return wrapper</code></pre>",
+    "task": "<p>元の関数の戻り値を <strong>2倍</strong> にして返すデコレータ <code>double_result</code> を完成させ、<code>add(3, 4)</code> の結果が <code>14</code> になるようにしてください。</p>",
+    "initial_code": "def double_result(func):\n    def wrapper(*args, **kwargs):\n        # func(*args, **kwargs) の結果を2倍にして return してください\n        pass\n    return wrapper\n\n@double_result\ndef add(a, b):\n    return a + b\n\nprint(add(3, 4))",
+    "expected_output": "14",
+    "model_answer": "def double_result(func):\n    def wrapper(*args, **kwargs):\n        res = func(*args, **kwargs)\n        return res * 2\n    return wrapper\n\n@double_result\ndef add(a, b):\n    return a + b\n\nprint(add(3, 4))"
+  },
+  {
+    "id": 17,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第17問：【復習】内包表記で3の倍数だけを抽出",
+    "description": "",
+    "task": "<p>リスト内包表記を使い、<code>1</code> から <code>15</code> までの整数のうち「3の倍数だけ」を集めたリストを作成して出力してください。</p>",
+    "initial_code": "# リスト内包表記で1〜15の3の倍数リストを作成して出力してください\n",
+    "expected_output": "[3, 6, 9, 12, 15]",
+    "model_answer": "print([x for x in range(1, 16) if x % 3 == 0])"
+  },
+  {
+    "id": 18,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第18問：【復習】zip と辞書内包表記の組み合わせ",
+    "description": "",
+    "task": "<p>キーのリスト <code>keys = [\"a\", \"b\", \"c\"]</code> と値のリスト <code>vals = [10, 20, 30]</code> があります。<br><code>zip()</code> と辞書内包表記を使って <code>{'a': 10, 'b': 20, 'c': 30}</code> を作成して出力してください。</p>",
+    "initial_code": "keys = [\"a\", \"b\", \"c\"]\nvals = [10, 20, 30]\n# zip と辞書内包表記で辞書を作成して出力してください\n",
+    "expected_output": "{'a': 10, 'b': 20, 'c': 30}",
+    "model_answer": "keys = [\"a\", \"b\", \"c\"]\nvals = [10, 20, 30]\nprint({k: v for k, v in zip(keys, vals)})"
+  },
+  {
+    "id": 19,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第19問：【復習】文字数順ソート（lambda）",
+    "description": "",
+    "task": "<p>英単語リスト <code>words = [\"banana\", \"fig\", \"apple\", \"kiwi\"]</code> を、<code>sorted()</code> と <code>key=lambda</code> を使って<strong>文字数が短い順</strong>に並び替えて出力してください。</p>",
+    "initial_code": "words = [\"banana\", \"fig\", \"apple\", \"kiwi\"]\n# 文字数が短い順に並び替えて出力してください\n",
+    "expected_output": "['fig', 'kiwi', 'apple', 'banana']",
+    "model_answer": "words = [\"banana\", \"fig\", \"apple\", \"kiwi\"]\nprint(sorted(words, key=lambda w: len(w)))"
+  },
+  {
+    "id": 20,
+    "category": "Step 5: 総合復習テスト",
+    "title": "第20問：【復習】奇数だけを返すジェネレータ",
+    "description": "",
+    "task": "<p><code>1</code> から <code>n</code> までの整数のうち<strong>奇数だけ</strong>を順に <code>yield</code> するジェネレータ関数 <code>odd_gen(n)</code> を作成し、<code>list(odd_gen(9))</code> の結果を出力してください。</p>",
+    "initial_code": "def odd_gen(n):\n    # 1からnまでの奇数を順に yield してください\n    pass\n\nprint(list(odd_gen(9)))",
+    "expected_output": "[1, 3, 5, 7, 9]",
+    "model_answer": "def odd_gen(n):\n    for i in range(1, n + 1):\n        if i % 2 == 1:\n            yield i\n\nprint(list(odd_gen(9)))"
+  }
+]
